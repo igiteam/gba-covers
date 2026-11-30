@@ -145,7 +145,7 @@ def get_cartridge_image_url(game):
 def generate_html(games):
     """Generate the grid website HTML"""
 
-    games.sort(key=lambda x: str(x.get("title_name_in_binaries") or x.get("title") or "").lower())
+    games.sort(key=lambda x: str(x.get("title") or x.get("title_name_in_binaries") or "").lower())
 
     with_covers = 0
     safe_placeholder = PLACEHOLDER_IMAGE.replace('"', "&quot;")
@@ -347,7 +347,7 @@ def generate_html(games):
 """
 
     for game in games:
-        raw_title = str(game.get("title_name_in_binaries") or game.get("title") or "")
+        raw_title = str(game.get("title") or game.get("title_name_in_binaries") or "")
         title = raw_title.replace('"', "&quot;")
 
         cover_url = get_cartridge_image_url(game).replace('"', "&quot;")
@@ -394,7 +394,7 @@ def generate_html(games):
     const searchInput = document.getElementById('saved-search-input');
     const resultsCount = document.getElementById('saved-results-count');
 
-    // Convert title cards to links for search functionality
+    // Convert title cards to links for search functionality using data-title-name (game["title"])
     function wrapCardsWithLinks() {{
       document.querySelectorAll('.title-card').forEach(card => {{
         if (card.parentElement?.classList.contains('title-card-link')) return;
@@ -450,7 +450,7 @@ def generate_html(games):
       }}
     }}
 
-    // Apply search filter (matches both spaces and underscores in binary titles)
+    // Apply search filter (matches both spaces and underscores in titles)
     function applySearchFilter(rawValue, updateUrl = true) {{
       const searchTerm = rawValue.toLowerCase().trim();
       const searchTermUnderscore = searchTerm.replace(/\\s+/g, '_');
